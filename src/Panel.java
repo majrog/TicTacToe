@@ -16,6 +16,18 @@ class Panel extends JPanel {
       addMouseListener(new UchwytMyszki());
 
 }
+
+    public boolean czyRemis(){
+        boolean wynik=true;
+        for(int i=0;i<3;i++){
+            for (int j=0;j<3;j++){
+                if(plansza[i][j]=='\0'){
+                    wynik=false;
+                }
+            }
+        }
+        return wynik;
+    }
 @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
@@ -92,6 +104,11 @@ class Panel extends JPanel {
         koniecGry=true;
     }
         if (koniecGry) {
+            return;
+        }
+        if(czyRemis()){
+            System.out.println("Remis!");
+            koniecGry=true;
             return;
         }
         if(aktualnyGracz=='X') aktualnyGracz='O';
