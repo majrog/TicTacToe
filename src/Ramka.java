@@ -4,14 +4,22 @@ import java.awt.*;
 public class Ramka extends JFrame {
 
     public static final int SZER = 300;
-    public static final int WYS = 200;
+    public static final int WYS = 300;
 
     public Ramka(){
         setTitle("Kółko i krzyżyk");
-        setSize(SZER,WYS);
         Panel panel = new Panel();
+        JButton guzikNowaGra = new JButton("Nowa gra");
+        guzikNowaGra.addActionListener(e->panel.nowaGra());
         Container powZawartości = getContentPane();
-        powZawartości.add(panel);
+
+        panel.setPreferredSize(new Dimension(SZER,WYS));
+        powZawartości.add(panel,BorderLayout.CENTER);
+        powZawartości.add(guzikNowaGra,BorderLayout.SOUTH);
+        pack();
+
+
+
     }
 
 }

@@ -28,6 +28,17 @@ class Panel extends JPanel {
         }
         return wynik;
     }
+
+    public void nowaGra(){
+        for(int i=0;i<3;i++){
+            for(int j=0;j<3;j++){
+                plansza[i][j]='\0';
+            }
+        }
+        aktualnyGracz='X';
+        koniecGry=false;
+        repaint();
+    }
 @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
