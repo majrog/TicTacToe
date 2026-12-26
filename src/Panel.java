@@ -4,18 +4,28 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Line2D;
+import java.util.function.Consumer;
 
 class Panel extends JPanel {
 
     private char[][] plansza = new char[3][3];
     private char aktualnyGracz='X';
     private boolean koniecGry=false;
+    private Consumer<Character> onZmianaGracza;
 
     public Panel() {
 
       addMouseListener(new UchwytMyszki());
 
 }
+
+    public char getAktualnyGracz() {
+        return aktualnyGracz;
+    }
+
+    public void setOnZmianaGracza(Consumer<Character> onZmianaGracza) {
+        this.onZmianaGracza = onZmianaGracza;
+    }
 
     public boolean czyRemis(){
         boolean wynik=true;
@@ -38,6 +48,9 @@ class Panel extends JPanel {
         aktualnyGracz='X';
         koniecGry=false;
         repaint();
+        if(onZmianaGracza!=null){
+            onZmianaGracza.accept(aktualnyGracz);
+        }
     }
 @Override
     public void paintComponent(Graphics g){
@@ -122,8 +135,14 @@ class Panel extends JPanel {
             koniecGry=true;
             return;
         }
-        if(aktualnyGracz=='X') aktualnyGracz='O';
-        else if (aktualnyGracz=='O') aktualnyGracz='X';
+
+
+            if (aktualnyGracz == 'X') aktualnyGracz = 'O';
+            else if (aktualnyGracz == 'O') aktualnyGracz = 'X';
+        if(onZmianaGracza!=null) {
+            onZmianaGracza.accept(aktualnyGracz);
+        }
+
 
 
     }
